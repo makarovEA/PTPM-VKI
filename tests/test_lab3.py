@@ -95,6 +95,7 @@ class TestExternal(unittest.TestCase):
 
 class TestIntegration(unittest.TestCase):
     def test_controller_computes_saves_and_sends(self) -> None:
+        """Интерграционный тест  Controller - Calculator - Database - External"""
         db = TriangleDatabase(":memory:")
         try:
             user = Mock(spec=UserInteraction)
@@ -120,6 +121,7 @@ class TestIntegration(unittest.TestCase):
             db.close()
 
     def test_controller_uses_db_cache(self) -> None:
+        """Интерграционный тест  Controller - Database - Calculator - External"""
         db = TriangleDatabase(":memory:")
         try:
             user = Mock(spec=UserInteraction)
@@ -150,6 +152,7 @@ class TestIntegration(unittest.TestCase):
 
     @patch("builtins.input", side_effect=["3", "4", "5"])
     def test_controller_with_console_input(self, _mock_input: Mock) -> None:
+        """Интерграционный тест  Controller - ConsoleUserInteraction - Database - Calculator - External."""
         db = TriangleDatabase(":memory:")
         try:
             external = Mock(spec=ExternalDependency)
@@ -171,6 +174,7 @@ class TestIntegration(unittest.TestCase):
 
     @patch("builtins.input", return_value="")
     def test_controller_empty_input(self, _mock_input: Mock) -> None:
+        """Интерграционный тест  Controller - ConsoleUserInteraction - Database - External."""
         db = TriangleDatabase(":memory:")
         try:
             external = Mock(spec=ExternalDependency)
